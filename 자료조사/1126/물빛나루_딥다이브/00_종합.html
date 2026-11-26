@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="도파민서울24 서울물빛나루 1차 조사 결과와 관악 실증 제안">
+  <title>서울물빛나루 1차 조사 | 도파민서울24</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f6f7;
+      --white: #fff;
+      --ink: #142a37;
+      --muted: #4b6370;
+      --line: #d4e0e4;
+      --teal: #006657;
+      --mint: #b8f0d9;
+      --navy: #102d40;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.28; letter-spacing: -.045em; }
+    h1 { font-size: clamp(2.65rem, 7vw, 5rem); }
+    h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); }
+    h3 { font-size: 1.22rem; }
+    a { color: var(--teal); text-underline-offset: .23em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #118d81; outline-offset: 4px; }
+    .wrap { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+    .hero { padding: 2rem 0 3.5rem; color: white; background: radial-gradient(ellipse at 100% 100%, #176459, transparent 57%), var(--navy); }
+    .meta { display: flex; flex-wrap: wrap; gap: .45rem 1rem; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #ffffff48; font-size: .9rem; }
+    .hero h1 { margin-top: 2.4rem; }
+    .hero .lead { color: #d8e8eb; max-width: 44rem; margin-top: 1rem; font-size: 1.15rem; }
+    .hero strong { color: var(--mint); }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 0; }
+    .metric { padding-top: .7rem; border-top: 1px solid #ffffff48; }
+    .metric dt { color: #d8e8eb; font-size: .875rem; }
+    .metric dd { margin: 0; color: var(--mint); font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 750; }
+    .nav { position: sticky; top: 0; z-index: 1; background: var(--white); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; padding-block: .6rem; }
+    .nav a { color: var(--ink); font-weight: 700; font-size: .9rem; }
+    main { padding: 2.75rem 0 3rem; }
+    section { scroll-margin-top: 6.5rem; margin-bottom: 3.5rem; }
+    .intro { color: var(--muted); margin: .65rem 0 1.2rem; max-width: 50rem; }
+    .places { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 1.15rem 0 .75rem; padding: 0; list-style: none; }
+    .places li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: baseline; gap: .4rem; padding: .45rem .65rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--white); }
+    .places .place-number, .places small { color: var(--muted); font-size: .875rem; }
+    .places small { display: block; }
+    .places .featured { background: #e2f3ee; border-color: #79b8a8; }
+    .places .featured .place-number, .places .featured a { color: var(--teal); font-weight: 750; }
+    .place-sources { color: var(--muted); font-size: .9rem; }
+    .expansion { margin-top: 1.75rem; }
+    .expansion th:first-child { width: 20%; }
+    .expansion td a { font-size: .9rem; }
+    .callout { padding: 1.25rem 1.4rem; background: #e2f3ee; border-left: 4px solid var(--teal); border-radius: .35rem .8rem .8rem .35rem; margin: 1.25rem 0; }
+    .callout p + p { margin-top: .65rem; }
+    .tag { display: inline-block; padding: .12rem .55rem; border-radius: .3rem; font-size: .875rem; font-weight: 700; line-height: 1.5; background: #e0f1ec; color: #07584e; }
+    .tag.secondary { background: #e8eef3; color: #334f64; }
+    .tag.pending { background: #f6e9ca; color: #5d410e; }
+    .tracks { border-top: 1px solid var(--line); }
+    details { padding: .85rem 0; border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 750; }
+    details p { margin: .5rem 0 0 1rem; }
+    details a { display: inline-block; margin: .45rem 0 0 1rem; font-size: .9rem; }
+    .source { margin: .85rem 0; padding: .7rem 1rem; border-left: 3px solid var(--teal); background: var(--white); }
+    details .source { margin-left: 1rem; }
+    .source blockquote { margin: 0; font-weight: 650; }
+    .source p { margin: 0; }
+    .source figcaption { margin-top: .3rem; color: var(--muted); font-size: .9rem; }
+    .source a { display: inline; margin: 0; font-size: inherit; }
+    .table-wrap { overflow-x: auto; margin-top: 1.15rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--white); }
+    table { width: 100%; border-collapse: collapse; min-width: 40rem; text-align: left; }
+    th, td { padding: .85rem 1rem; vertical-align: top; border-bottom: 1px solid var(--line); }
+    thead { background: #e7eef2; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .card { padding: 1.15rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--white); }
+    .card p { margin-top: .4rem; color: var(--muted); }
+    .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.25rem 0; padding: 0; list-style: none; counter-reset: flow; }
+    .flow li { counter-increment: flow; border-top: 3px solid var(--teal); padding: .75rem 0; }
+    .flow li::before { content: counter(flow) ". "; color: var(--teal); font-weight: 800; }
+    .flow span { display: block; color: var(--muted); }
+    .checklist { margin: 1.2rem 0; padding-left: 1.5rem; }
+    .checklist li { padding: .6rem 0 .8rem .25rem; }
+    .checklist p { color: var(--muted); margin-top: .25rem; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1.25rem 0 2rem; font-size: .9rem; }
+    @media (max-width: 55rem) {
+      .places { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 42rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero { padding-bottom: 2.2rem; }
+      .hero h1 { margin-top: 1.5rem; }
+      .grid, .flow { grid-template-columns: 1fr; gap: .65rem; }
+      .metrics { gap: .65rem; }
+    }
+    @media (max-width: 32rem) {
+      .places { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { --paper: white; }
+      .wrap { width: 100%; }
+      .nav { display: none; }
+      .hero, .hero strong, .hero .lead, .metric dt, .metric dd { background: white; color: var(--ink); }
+      .hero { padding: 0; }
+      section { margin-bottom: 1.5rem; }
+      .card, tr, li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="meta"><span>도파민서울24 · 서울 야간경제 활성화 해커톤</span><span>2026.11.26 기준 · 1차 조사</span></div>
+      <h1>서울물빛나루</h1>
+      <p class="lead">수변 방문을 <strong>골목 상권 이용</strong>으로 연결하고, 그 흐름을 현장에서 측정할 수 있을까?</p>
+      <dl class="metrics">
+        <div class="metric"><dt>1차 조사 대상</dt><dd>19곳</dd></div>
+        <div class="metric"><dt>서울시 2030년 조성 목표</dt><dd>40곳</dd></div>
+        <div class="metric"><dt>1순위 실증 후보</dt><dd>2호 관악 도림천</dd></div>
+      </dl>
+    </div>
+  </header>
+  <nav class="nav" aria-label="보고서 목차">
+    <div class="wrap">
+      <a href="#places">거점 목록</a>
+      <a href="#overview">핵심 요약</a>
+      <a href="#evidence">조사 근거</a>
+      <a href="#options">후보 비교</a>
+      <a href="#pilot">관악 실증</a>
+      <a href="#next">2차 조사</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section id="places">
+      <h2>서울물빛나루 19곳</h2>
+      <p class="intro">이번 조사의 1순위 실증 후보는 <strong>2호 관악구 도림천 수변테라스</strong>입니다. 신원시장과 인접한 거점입니다.</p>
+      <ol class="places" role="list">
+        <li><span class="place-number">1호</span><span>홍제천 카페폭포<small>서대문구</small></span></li>
+        <li class="featured"><span class="place-number">2호</span><span><a href="#pilot">도림천 수변테라스</a><small>관악구 · 실증 후보</small></span></li>
+        <li><span class="place-number">3호</span><span>홍제천 홍지마당<small>종로구</small></span></li>
+        <li><span class="place-number">4호</span><span>도림천 어울림마당<small>동작구</small></span></li>
+        <li><span class="place-number">5호</span><span>세곡천 수변쉼터<small>강남구</small></span></li>
+        <li><span class="place-number">6호</span><span>불광천 해담는마당<small>서대문구</small></span></li>
+        <li><span class="place-number">7호</span><span>불광천 쉼표<small>은평구</small></span></li>
+        <li><span class="place-number">8호</span><span>고덕천 초록물결길<small>강동구</small></span></li>
+        <li><span class="place-number">9호</span><span>안양천 구로피크닉가든<small>구로구</small></span></li>
+        <li><span class="place-number">10호</span><span>묵동천 중랑장미카페<small>중랑구</small></span></li>
+        <li><span class="place-number">11호</span><span>우이천 재간정<small>강북구</small></span></li>
+        <li><span class="place-number">12호</span><span>성북천 바람쉼터<small>성북구</small></span></li>
+        <li><span class="place-number">13호</span><span>양재천 수변문화쉼터<small>강남구</small></span></li>
+        <li><span class="place-number">14호</span><span>당현천 당현마루<small>노원구</small></span></li>
+        <li><span class="place-number">15호</span><span>장지천 수변감성공원<small>송파구</small></span></li>
+        <li><span class="place-number">16호</span><span>구파발천 은평에피소드<small>은평구</small></span></li>
+        <li><span class="place-number">17호</span><span>여의천 소원의 다리<small>서초구</small></span></li>
+        <li><span class="place-number">18호</span><span>정릉천 디디미스케이트파크<small>동대문구</small></span></li>
+        <li><span class="place-number">19호</span><span>우이천 노원 우이마루<small>노원구</small></span></li>
+      </ol>
+      <p class="place-sources"><a href="https://www.seoul.go.kr/policy/view.do?id=1023">서울시 공식 목록</a> · <a href="https://map.seoul.go.kr/smgis2/short/6PJUP">서울시 지도에서 보기</a></p>
+      <div class="expansion" id="expansion">
+        <h3>2030년 40곳 확대 계획</h3>
+        <p class="intro">2026년 11월 26일 공개 자료 기준. 계획은 <strong>기존 조성 19곳 + 추가 조성 사업 4곳 + 향후 조성 17곳</strong>입니다. 서울시는 아래 4곳의 위치를 공개했습니다. 향후 17곳의 전체 후보지와 선정 기준은 확인한 공개 자료에서 찾지 못했습니다.</p>
+        <p class="place-sources"><a href="https://mediahub.seoul.go.kr/archives/2019126">서울시 2030년 목표 발표</a> · <a href="https://www.seoul.go.kr/news/news_report.do?nttNo=455282&amp;srchCtgry=471">서울시 추가 조성 4곳 발표</a></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="추가 조성 사업 4곳의 위치와 확인 상태">
+          <table>
+            <thead><tr><th scope="col">추가 조성지</th><th scope="col">위치와 시설</th><th scope="col">공개 자료에서 확인한 상태</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">안양천 · 금천구</th><td>안양천동자전거길 1245 일대. 금나래 수변광장, 자전거쉼터, 놀이마당, 풍경데크</td><td>서울시 공사기록에 <strong>2026.10.30 준공, 실적 100%</strong> 표시. 공식 개장일 미확인. <a href="https://cis.seoul.go.kr/TotalAlimi_new/PopInfo.action?cmd=info1&amp;pjt_cd=6182024062099">서울시 공사기록</a></td></tr>
+              <tr><th scope="row">안양천 · 양천구</th><td>신목동역 인근 바이크라운지와 안양천 둔치. 수변카페·데크·물결광장·수상레저시설</td><td>7월 구의회 보고에 <strong>2026년 11월 준공 목표</strong>, 수상레저시설은 2027년 4월 운영 계획. 실제 준공·개장 미확인. <a href="https://www.ycc.go.kr/record/main?code=C020&amp;uid=8679&amp;view=full_view">양천구의회 2026.07.22</a></td></tr>
+              <tr><th scope="row">중랑천 · 광진구</th><td>동일로 373 중곡빗물펌프장 옥상. ‘우리동네 수변 예술놀이터’로 북카페·전망대·야외 휴게공간 조성</td><td>2026년 연내 준공 계획. 실제 준공·개장 미확인. <a href="https://council.gwangjin.go.kr/record/main/contents?uid=6708">광진구의회 2026.07.21</a> · <a href="https://ms.smc.seoul.kr/record/appendixDownload.do?key=20d6c592b4040f551a80f4ee1b7a4dc1680a9ff1ca5601c0c7c41ac81d6d7afefbbfa1ff33b9fd7d">서울시 사업 현황표</a></td></tr>
+              <tr><th scope="row">성내천 · 송파구</th><td>성내천과 한강의 합류부, 신천동 21 일대. 커뮤니티 공간·카페·전망대</td><td>9월 구의회 보고에 <strong>2026.07.21 착공</strong>과 12월 말 준공 목표. 실제 준공·개장 미확인. <a href="https://council.songpa.seoul.kr/record/recordView.do?key=3d2d7ed1a128c854f5f3c37d21cca80bf1b3b6edbb6047bd9ffedc1ddd702a6aeb99d5c21ed934b5&amp;keyword=">송파구의회 2026.09.01</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <p><strong>추가 조사 단서.</strong> 도봉구는 <strong>도봉천 수변활력거점</strong> 추진과 실시설계 용역 예산을 공개했습니다. 서울시 예산안 수정안에는 <strong>마포구 홍제천·불광천 수변공간</strong> 타당성 조사 용역이 들어 있습니다. 2030년 목표의 신규 17곳에 두 사업이 포함되는지는 확인이 필요합니다.</p>
+          <p class="place-sources"><a href="https://www.council-dobong.seoul.kr/cast/viewer/record.do?key=1a70b29e50668873a6e9e1c0cc84907cc341110ce99ccf89015e7fb711e031ed62301fb807438941&amp;pos=21">도봉구의회 회의록</a> · <a href="https://welfare.dobong.go.kr/dobongBokji/bbs/BMSR00002/view.do?boardId=1750&amp;menuNo=200099">도봉구 사업비 공개</a> · <a href="https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070359.pdf?time=20260624151614">서울시 2026년도 예산안 수정안</a></p>
+        </div>
+      </div>
+    </section>
+    <section id="overview">
+      <h2>핵심 요약</h2>
+      <p class="intro">서울시는 물빛나루 확대를 추진하고 있습니다. 2025년 시의회는 조성 사업의 결과 자료와 주변 상권 분석을 요구했습니다. 1차 조사는 운영 실적 공개가 제한적인 현장에서 방문과 상권 이용을 함께 기록하는 방식을 제안합니다.</p>
+      <figure class="source">
+        <blockquote>“수변공간을 활용한 ‘서울 물빛나루’를 현재 19곳에서 2030년까지 40곳으로 늘리고”</blockquote>
+        <figcaption>서울시의 조성 목표 · <a href="https://mediahub.seoul.go.kr/archives/2019126">서울형 야간경제 발표, 2026.08.20</a></figcaption>
+      </figure>
+      <div class="callout">
+        <p><span class="tag pending">11월 29일 회의 제안</span></p>
+        <p><strong>나루 나이트 패스 + 나루 리포트.</strong> 시민이 2호 관악구 도림천 수변테라스에서 방문을 인증하고 신원시장 쿠폰을 쓰면, 시·구가 대시보드에서 참여 실적을 확인합니다. 해커톤 주제는 <strong>01 골목 연결</strong>을 제안합니다.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>서울시·자치구</h3><p>사업 확대와 야간 운영을 판단할 거점별 방문·상권 자료가 필요합니다.</p></article>
+        <article class="card"><h3>시장·점포</h3><p>수변 방문이 점포 이용으로 이어지는지 확인할 수 있습니다. 할인과 정산을 맡을 주체는 협의가 필요합니다.</p></article>
+        <article class="card"><h3>시민·주민</h3><p>시민은 방문 뒤 들를 곳을 찾을 수 있습니다. 주민 불편과 운영 안전은 실증 과정에서 별도로 살펴야 합니다.</p></article>
+      </div>
+    </section>
+    <section id="evidence">
+      <h2>7개 트랙에서 확보한 근거</h2>
+      <p class="intro">각 항목을 열면 출처에서 발췌한 문장과 수치, 추가 확인이 필요한 부분을 볼 수 있습니다.</p>
+      <div class="tracks">
+        <details open>
+          <summary>A1 · 정책·예산·시의회</summary>
+          <p><span class="tag">원문 확인</span> 2025년 감사에서 완료 사업의 결과 자료와 주변 상권 분석을 짚었습니다. 2026년 감사와 신규 입지 기준은 추가 확인이 필요합니다.</p>
+          <figure class="source">
+            <blockquote>“완료된 것에 대한 정확한 자료가 존재하지 않고 있고 그냥 A구간의 총금액 얼마 들었다, 사진 몇 장 이게 맞다고 보십니까?”</blockquote>
+            <figcaption>성흠제 위원 · <a href="https://ms.smc.seoul.kr/record/recordView.do?key=52a8009959b1553d593d92b0e3d0104206f3628d67cd4e5887ff94de1923be56a6ed2486e5d3d889">서울시의회 행정사무감사, 2025.11.10</a></figcaption>
+          </figure>
+          <figure class="source">
+            <blockquote>“수변활력거점 사업 관련 상권 분석도 제대로 해야 된다고 보고요.”</blockquote>
+            <figcaption><a href="https://ms.smc.seoul.kr/record/recordView.do?key=0521cd9b9e6ce17d2a7d8aef5de06ac113fceb7f27cc90ae478bc6a2c8851634ab6925dd0373eb45">서울시의회 종합감사, 2025.11.14</a></figcaption>
+          </figure>
+          <a href="A1_정책예산시의회.md">A1 상세 조사</a>
+        </details>
+        <details>
+          <summary>A2 · 제도·규제</summary>
+          <p><span class="tag pending">현장 조건 확인 필요</span> 이동식 영업과 야간 운영 연장을 검토할 때는 거점별 허가 조건과 자치구 매뉴얼을 함께 확인해야 합니다.</p>
+          <figure class="source">
+            <blockquote>“하천구역 안에서 다음 각 호의 어느 하나에 해당하는 행위를 하려는 자는 대통령령으로 정하는 바에 따라 하천관리청의 허가를 받아야 한다.”</blockquote>
+            <figcaption><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029941689">국가법령정보센터 · 하천법 제33조 제1항</a></figcaption>
+          </figure>
+          <a href="A2_제도규제.md">A2 상세 조사</a>
+        </details>
+        <details>
+          <summary>B1 · 운영 모델·실적</summary>
+          <p><span class="tag secondary">공개 자료 기준</span> 1차 조사에서 실적 공개가 확인된 거점은 19곳 중 3곳입니다. 홍제천 카페폭포는 방문·매출·주변 상권 자료가 있는 비교 사례입니다. 거점별 운영시간과 운영 주체는 추가 확인이 필요합니다.</p>
+          <figure class="source">
+            <blockquote>“세계 각국에서 130만 명이 찾아온 글로벌 힐링 명소가 됐습니다.”</blockquote>
+            <figcaption>박홍봉 서울시 수변감성도시과장 발언 · <a href="https://mediahub.seoul.go.kr/archives/2012257">서울시 홍제폭포 소개, 2024.09.20</a></figcaption>
+          </figure>
+          <a href="B1_운영모델실적.md">B1 상세 조사</a>
+        </details>
+        <details>
+          <summary>B2 · 민원·안전</summary>
+          <p><span class="tag pending">거점별 확인 필요</span> 강우와 하천 통제는 운영 제약입니다. 개별 나루의 소음·조도·민원 실태는 추가 확인이 필요합니다.</p>
+          <figure class="source">
+            <blockquote>“도림천 등 29개 하천이 모두 통제됐다.”</blockquote>
+            <figcaption>2024년 7월 18일 호우 현장 사진 설명 · <a href="https://mediahub.seoul.go.kr/archives/2011751">서울시 시민기자 현장 기사, 2024.07.22</a></figcaption>
+          </figure>
+          <a href="B2_민원안전약점.md">B2 상세 조사</a>
+        </details>
+        <details open>
+          <summary>C · 열린데이터</summary>
+          <p><span class="tag">파일 확인</span> 19개 거점 격자에서 11월 21일 시간대별 생활인구 값을 확인했습니다. 관악 2호와 신원시장 유동인구 센서 사이 약 97m는 1차 조사에서 계산한 거리입니다.</p>
+          <figure class="source">
+            <p><strong>원자료 확인 항목</strong> · 생활인구 OA-22784의 <code>CELL_ID</code>와 <code>TT</code>로 거점 격자와 시각을 맞췄습니다. S-DoT OA-15964는 신원시장 센서 3022의 10분 단위 값, 추정매출 OA-15572는 17~21시·21~24시의 분기별 상권 집계입니다.</p>
+            <figcaption>서울 열린데이터광장 · <a href="https://data.seoul.go.kr/dataList/OA-22784/S/1/datasetView.do">250m 생활인구</a> · <a href="https://data.seoul.go.kr/dataList/OA-15964/S/1/datasetView.do">S-DoT 유동인구</a> · <a href="https://data.seoul.go.kr/dataList/OA-15572/S/1/datasetView.do">상권 추정매출</a></figcaption>
+          </figure>
+          <a href="C_열린데이터매핑.md">C 상세 조사</a>
+        </details>
+        <details>
+          <summary>D1 · 국내외 사례</summary>
+          <p><span class="tag secondary">비교 사례</span> 일본·파리의 수변 운영과 카페폭포의 수익 환원 사례를 비교했습니다. 호주 뉴사우스웨일스주의 야간경제 프로젝트는 지역 간 비교가 가능한 공통 지표를 목표로 제시합니다.</p>
+          <figure class="source">
+            <blockquote lang="en">“develop an agreed set of metrics for measuring the night-time economy that can be compared across NSW.”</blockquote>
+            <figcaption><a href="https://www.nsw.gov.au/business-and-economy/smart-places/case-studies/data-after-dark">NSW Government · Data after Dark, Expected outcomes</a></figcaption>
+          </figure>
+          <a href="D1_국내외사례.md">D1 상세 조사</a>
+        </details>
+        <details>
+          <summary>D2 · 시장·파트너</summary>
+          <p><span class="tag secondary">유사 상품 참고치</span> 서울시·자치구는 구매 후보이며 KT·신한카드는 실증 협력 후보입니다. 실제 발주와 참여 의향은 확인 과제입니다.</p>
+          <figure class="source">
+            <p><strong>스넥 FlowMap 약 300만 원 · 7영업일 이내</strong>라는 업체 제안서의 행사 분석 비교표를 참고했습니다. 적용 범위와 가격은 별도 견적이 필요합니다.</p>
+            <figcaption><a href="https://sneck.ai/dn_file/FlowMap/FlowMap_for_Local_government_Sneck_260323.pdf#page=6">스넥 FlowMap 지자체 제안서, 2026.03, 6쪽</a></figcaption>
+          </figure>
+          <a href="D2_시장파트너.md">D2 상세 조사</a>
+        </details>
+      </div>
+    </section>
+    <section id="options">
+      <h2>후보 4개 비교</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="아이템 후보 비교표">
+        <table>
+          <thead><tr><th scope="col">후보</th><th scope="col">핵심 기능</th><th scope="col">구매·운영 후보</th><th scope="col">선정 전 확인</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">나루 리포트</th><td>거점별 야간 방문·체류와 상권 지표를 보고</td><td>서울시·자치구</td><td>대조 격자와 과거 기준선 확보</td></tr>
+            <tr><th scope="row">나루 나이트 패스</th><td>방문 인증과 시장 쿠폰 사용 기록</td><td>상인회·자치구·결제사</td><td>참여 점포, 할인 부담, 정산 방식</td></tr>
+            <tr><th scope="row">나루 신호등</th><td>운영시간·강우·통제 정보 안내</td><td>자치구·안전 부서</td><td>공식 통제 정보와 관측소 범위</td></tr>
+            <tr><th scope="row">나루 팝업</th><td>이동식 야간 프로그램과 판매자 매칭</td><td>브랜드·판매자·자치구</td><td>점용 허가와 공급자 모집</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="pilot">
+      <h2>2호 관악구 도림천 수변테라스 × 신원시장</h2>
+      <p class="intro">도림천 수변테라스는 신원시장과 가깝고 시장에 유동인구 센서가 있어, 방문과 상권 이용을 비교하기 좋은 1순위 실증 후보입니다. 홍제천 카페폭포는 기존 성과 측정 사례로 참고합니다.</p>
+      <figure class="source">
+        <blockquote>“수변활력거점 2호, 도림천 수변테라스의 강점은 신원시장이 바로 연결된다는 점이다.”</blockquote>
+        <figcaption><a href="https://mediahub.seoul.go.kr/archives/2011082">서울시 시민기자 도림천 수변테라스 개장 기사, 2024.05.07</a></figcaption>
+      </figure>
+      <ol class="flow">
+        <li><strong>수변테라스 방문 인증</strong><span>인증한 참가자 수를 집계합니다.</span></li>
+        <li><strong>신원시장 쿠폰 사용</strong><span>참여 점포에서 사용된 건수와 사용률을 집계합니다.</span></li>
+        <li><strong>시·구 리포트</strong><span>인증·쿠폰 실적과 주변 인구·상권 지표를 표시합니다.</span></li>
+      </ol>
+      <div class="callout">
+        <p><strong>쿠폰 로그가 보여주는 것</strong>은 인증에 참여한 사람과 쿠폰을 사용한 사람의 흐름입니다. S-DoT 센서와 격자 인구는 주변 유동·체류 지표입니다.</p>
+        <p>공개 추정매출은 상권 단위 분기 집계입니다. 쿠폰 사용으로 추가 매출이 생겼는지 확인하려면 거래 집계와 별도의 비교 설계가 필요합니다.</p>
+      </div>
+    </section>
+    <section id="next">
+      <h2>2차 조사 체크리스트</h2>
+      <p class="intro">관악에서 먼저 데이터의 결합 가능성과 현장 운영 조건을 확인합니다.</p>
+      <ol class="checklist">
+        <li><strong>관악 파일럿 데이터 조합</strong><p>OA-23011 전체 응답의 운영시간·컬럼을 점검합니다. 관악 2호의 개장일·행사일과 대조 격자를 정하고 OA-22784 생활인구, OA-22892 체류인구, S-DoT 3022, OA-15572 추정매출의 비교 가능한 기간을 확인합니다.</p></li>
+        <li><strong>시장 쿠폰 운영·정산</strong><p>관악의 기존 쿠폰·구매환급 구상이 어디까지 진행됐는지 확인합니다. 점포 모집, 할인 비용, 사용 확인과 정산을 누가 맡을 수 있는지 파악합니다.</p></li>
+        <li><strong>공공 구매 수요와 예산</strong><p>물빛나루 방문객 모니터링 실증의 발주·예산·낙찰 자료를 찾고, 시·구의 실제 구매 범위를 확인합니다.</p></li>
+        <li><strong>인용 근거와 운영 조건</strong><p>2026년 감사·예산 회의록, G3 성과지표와 신규 17곳 전체 후보지·선정 기준을 확인합니다. 추가 조성 4곳의 공식 개장일과 양천·광진·송파의 실제 준공, 거점별 운영·점용 조건도 확인합니다.</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">자료 기준 2026.11.26 · <a href="00_종합.md">종합 Markdown</a> · <a href="../research_plan.md">조사 계획</a> · <a href="../1126%20인사이트%20정리.md">팀 공통 인사이트</a> · <a href="../../../plan.md">해커톤 전체 계획</a></div>
+  </footer>
+</body>
+</html>

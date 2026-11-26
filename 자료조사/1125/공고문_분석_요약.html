@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도파민서울24 공고 분석</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 팀원에게 돌리는 밝고 깔끔한 분석 브리핑
+   IDEA 한 장짜리 대회 브리핑 카드: 결론 → 숫자 → 단계별 탭
+   PICTURE 100점 배점 막대(사업성 강조)와 일정 4칸
+   COLOUR 흰 바탕, 잉크 #191f3a, 블루 #2f62ff, 코랄 #ff5a3c, 옅은 면 #f4f6fb
+   TYPE Noto Sans KR 800 제목 + 400/500 본문
+   LAYOUT 모든 영역이 같은 1040px 정렬선; 720px에서 2열, 560px 이하 1열 */
+:root{color-scheme:light;--bg:#ffffff;--ink:#191f3a;--sub:#5a627d;--line:#e4e8f1;--soft:#f4f6fb;--blue:#2f62ff;--blue-soft:#eaf0ff;--coral:#ff5a3c;--coral-soft:#fff0ec;--green:#0f8a4b;--green-soft:#e5f6ec;--amber:#8a5a00;--amber-soft:#fff4d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{padding-block:40px 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:14px;font-weight:500;color:var(--sub);margin:0 0 8px}
+h1{font-size:clamp(30px,4.2vw,44px);font-weight:800;line-height:1.15;letter-spacing:-.025em;margin:0 0 20px}
+.thesis{background:var(--blue-soft);border-radius:14px;padding:18px 22px;margin:0 0 28px}
+.thesis span{display:block;font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.thesis p{margin:0;font-size:clamp(17px,2vw,19px);font-weight:700;line-height:1.55}
+.label{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 10px}
+.score{display:grid;grid-template-columns:20fr 25fr 25fr 30fr;gap:4px}
+.bar{height:14px;border-radius:4px;background:#c9d6ff}
+.bar.b2{background:#a9bdff}.bar.b3{background:#86a2ff}.bar.b4{background:var(--coral)}
+.seg{padding-top:8px;line-height:1.3}
+.seg b{display:block;font-size:22px;font-weight:800}
+.seg small{font-size:13px;color:var(--sub)}
+.seg.hot b{color:var(--coral)}
+.scorenote{font-size:14px;color:var(--sub);margin:10px 0 28px}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.days li{background:var(--soft);border-radius:12px;padding:14px 16px}
+.days b{display:block;font-size:18px;font-weight:800;white-space:nowrap}
+.days span{font-size:14px;color:var(--sub);line-height:1.45;display:block;margin-top:2px}
+.days li.hot{background:var(--coral-soft)}
+.days li.hot b{color:var(--coral)}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-size:15px;font-weight:700;color:var(--sub);background:transparent;border:0;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.tabs button:hover{background:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+main{padding-block:36px 48px}
+section[role=tabpanel]{display:none}
+section.on{display:block}
+h2{font-size:clamp(23px,2.8vw,28px);font-weight:800;line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--sub);margin:0 0 24px}
+h3{font-size:17px;font-weight:800;margin:32px 0 12px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.row h4{margin:0;font-size:16px;font-weight:800}
+.row .q{margin:0;font-size:15px;color:var(--sub)}
+.row .m{margin:0;font-size:15px;font-weight:500}
+.colhead{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:24px;font-size:13px;font-weight:700;color:var(--sub);padding-bottom:8px}
+.callout{background:var(--soft);border-radius:12px;padding:16px 20px;margin:24px 0 0;font-weight:500}
+.callout b{color:var(--blue)}
+.callout.warn{background:var(--amber-soft)}
+.callout.warn b{color:var(--amber)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.box{background:var(--soft);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.box.hot{background:var(--coral-soft)}
+.box .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.box h4{margin:0;font-size:17px;font-weight:800}
+.box .pt{font-size:24px;font-weight:800;white-space:nowrap}
+.box.hot .pt{color:var(--coral)}
+.box .crit{font-size:14px;color:var(--sub);margin:0}
+.box .ask{font-size:15px;font-weight:700;margin:4px 0 0}
+.box .todo{font-size:14px;margin:0;padding-top:8px;border-top:1px solid rgba(25,31,58,.08)}
+.box p{margin:0}
+ul.list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+ul.list li{padding:12px 0 12px 22px;border-bottom:1px solid var(--line);position:relative}
+ul.list li::before{content:"";position:absolute;left:4px;top:22px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.dt{display:grid;grid-template-columns:170px 92px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.dt h4{margin:0;font-size:15px;font-weight:800}
+.dt h4 small{display:block;font-size:13px;font-weight:400;color:var(--sub);margin-top:2px}
+.dt p{margin:0;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tag.ok{background:var(--green-soft);color:var(--green)}
+.tag.no{background:var(--amber-soft);color:var(--amber)}
+.num{counter-reset:n;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.num li{counter-increment:n;background:var(--soft);border-radius:12px;padding:14px 16px 14px 52px;position:relative;font-size:15px}
+.num li::before{content:counter(n);position:absolute;left:16px;top:13px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.box .why{font-size:14px;color:var(--sub);margin:0}
+.box .lesson{font-size:15px;font-weight:700;margin:0;padding-top:8px;border-top:1px solid rgba(25,31,58,.08)}
+.check li::before{border-radius:4px;background:transparent;border:2px solid var(--sub);width:12px;height:12px;top:19px;left:2px}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;font-size:13px;color:var(--sub)}
+footer a{color:var(--blue)}
+@media(max-width:820px){.row,.colhead{grid-template-columns:120px minmax(0,1fr)}.row .m{grid-column:2}.colhead span:last-child{display:none}.days{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.dt{grid-template-columns:150px minmax(0,1fr)}.dt p{grid-column:1/-1}}
+@media(max-width:560px){header{padding-block:28px 22px}.row{grid-template-columns:minmax(0,1fr);gap:6px}.row .m{grid-column:auto}.colhead{display:none}.g2,.num{grid-template-columns:minmax(0,1fr)}.dt{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.seg b{font-size:18px}.seg small{font-size:12px}.days b{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){section.on{animation:fade .2s ease-out}@keyframes fade{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<p class="eyebrow">2026 서울 야간경제 활성화 해커톤 · 팀 공유용 · 2026.11.24 기준</p>
+<h1>도파민서울24 공고 분석</h1>
+<div class="thesis">
+<span>주최 측이 찾는 것 (우리의 해석)</span>
+<p>서울시 야간경제 정책 현장에 바로 시범 적용할 수 있고, 이후에는 민간 사업으로 스스로 굴러갈 수 있는 열린데이터 기반 서비스</p>
+</div>
+<p class="label">예선 배점 100점 · 기획안 PDF 서면 평가</p>
+<div class="score" role="img" aria-label="타당성 20점, 창의성 25점, 완성도 25점, 사업성 30점">
+<div><div class="bar"></div><div class="seg"><b>20</b><small>타당성</small></div></div>
+<div><div class="bar b2"></div><div class="seg"><b>25</b><small>창의성</small></div></div>
+<div><div class="bar b3"></div><div class="seg"><b>25</b><small>완성도</small></div></div>
+<div><div class="bar b4"></div><div class="seg hot"><b>30</b><small>사업성</small></div></div>
+</div>
+<p class="scorenote">동점이면 사업성 점수로 먼저 가립니다. 심사위원 5인 이상, 최고·최저점 제외 합산.</p>
+<ul class="days">
+<li class="hot"><b>12.7 (월)</b><span>접수·기획안 PDF 마감 23:59</span></li>
+<li><b>12.8 – 12.11</b><span>예선 서면 심사, 본선 20팀 선발</span></li>
+<li><b>12.18 – 12.19</b><span>본선 무박 2일, KT&amp;G 상상플래닛 성수</span></li>
+<li><b>12.19 (토)</b><span>시상 10팀, 총상금 1,500만 원</span></li>
+</ul>
+</div>
+</header>
+
+<nav aria-label="분석 단계">
+<div class="wrap tabs" role="tablist">
+<button role="tab" id="t-intent" aria-controls="intent">주최 측 의도</button>
+<button role="tab" id="t-score" aria-controls="score">배점 분석</button>
+<button role="tab" id="t-data" aria-controls="data">데이터</button>
+</div>
+</nav>
+
+<main><div class="wrap">
+
+<section id="intent" role="tabpanel" aria-labelledby="t-intent">
+<h2>결과물을 실제로 쓰고, 사업으로 키울 팀을 찾는 대회</h2>
+<p class="lead">공고문의 문장을 단서로 모아 주최 측이 이 대회로 얻고 싶은 것을 해석했습니다.</p>
+<div class="colhead"><span>단서</span><span>공고문 내용</span><span>읽히는 의도</span></div>
+<div class="rows">
+<div class="row"><h4>목적 문장</h4><p class="q">“아이디어에서 멈추지 않고 대회 후 현장 시범 운영(실증)을 검토할 수 있는 결과물”</p><p class="m">발표용이 아니라 현장에 놓을 수 있는 서비스를 원함</p></div>
+<div class="row"><h4>권리 조항</h4><p class="q">서울시·SBA의 비독점 실시권(홍보·PoC·성과 공유), 시범사업 우선협상권</p><p class="m">서울시가 결과물을 실제로 가져다 쓸 생각이 있음</p></div>
+<div class="row"><h4>주관 기관</h4><p class="q">서울창업허브, 서울경제진흥원(SBA)</p><p class="m">두 곳 모두 창업 지원 기관이므로, 사업이 되는 팀을 찾는 성격이 강함</p></div>
+<div class="row"><h4>기대 결과물</h4><p class="q">대상·장소 명확, 데이터 2종 이상 결합, 직접 써 볼 수 있는 완성도, 실증 계획</p><p class="m">누가, 어디서, 어떻게 써서, 무엇이 달라지는지가 보여야 함</p></div>
+<div class="row"><h4>정책의 성과 측정</h4><p class="q">“생활인구·체류시간·상권매출 등 데이터로 효과 점검” (서울시 카드뉴스)</p><p class="m">서울시가 쓰는 지표로 성과를 증명할 수 있는 서비스가 유리함</p></div>
+</div>
+<p class="callout"><b>기획안에서 보여 줄 것</b> · 서울시 정책 문장과의 연결, 시범 운영 계획(장소·기간·지표), 서울시 예산 없이도 이어질 수 있는 사업 구조</p>
+</section>
+
+<section id="score" role="tabpanel" aria-labelledby="t-score">
+<h2>사업성 30점은 세 가지 질문입니다</h2>
+<p class="lead">각 항목의 공고 세부 기준을 심사위원이 실제로 묻는 질문으로 바꿔 보았습니다.</p>
+<div class="g2">
+<div class="box"><div class="top"><h4>타당성</h4><span class="pt">20</span></div><p class="crit">실현의 필요성, 서울시 야간경제 정책 연계성</p><p class="ask">진짜 필요한가? 정책의 어느 문장과 이어지는가?</p><p class="todo">여러 겹의 근거, 정책 카드뉴스 문장 인용</p></div>
+<div class="box"><div class="top"><h4>창의성</h4><span class="pt">25</span></div><p class="crit">아이디어의 참신성, 개발 방법의 창의성</p><p class="ask">새로운가? 만드는 방법도 새로운가?</p><p class="todo">공고 예시와 차별화, 데이터를 새롭게 엮는 방식, AI 활용</p></div>
+<div class="box"><div class="top"><h4>완성도</h4><span class="pt">25</span></div><p class="crit">주제 반영도, 구현 계획의 실현 가능성, 서울 열린데이터 활용도</p><p class="ask">이 팀이 진짜 만들 수 있는가? 데이터를 깊게 쓰는가?</p><p class="todo">데이터 흐름도, MVP 범위, 팀 역할, 본선까지 개발 일정</p></div>
+<div class="box hot"><div class="top"><h4>사업성</h4><span class="pt">30</span></div><p class="crit">상품화 가능성, 투자유치 가능성, 대·중견기업 PoC 가능성</p><p class="ask">누가 돈을 내는가? 커질 수 있는가? 어떤 기업이 왜 함께하는가?</p><p class="todo">세 질문에 각각 답하기, 기획안에서 가장 큰 분량</p></div>
+</div>
+<h3>행간에서 읽은 것</h3>
+<ul class="list">
+<li><b>사업성이 가장 새로운 숙제입니다.</b> 동점 시 1순위 기준이며, 지난 대회에는 없던 항목입니다.</li>
+<li><b>AI는 별도 배점이 없습니다.</b> 창의성의 "개발 방법"에서 평가받을 수 있으며, 규칙으로 되는 일은 규칙으로 두고 AI는 꼭 필요한 지점에만 씁니다.</li>
+<li><b>예선은 기획안만 봅니다.</b> 미리 만든 코드나 화면은 반영되지 않으므로 완성도는 계획의 구체성으로 평가됩니다.</li>
+<li><b>실증 계획은 따로 배점이 없지만</b> 타당성과 완성도 안에서 함께 볼 가능성이 큽니다.</li>
+<li><b>최고·최저점을 빼고 합산합니다.</b> 호불호가 갈리는 아이디어보다 참신하면서도 납득이 가는 아이디어가 유리합니다.</li>
+<li>심사위원 구성은 공개되지 않았습니다. 투자·기업 시각이 있을 것이라는 점은 추측입니다.</li>
+</ul>
+<p class="callout warn"><b>배점 표기 주의</b> · 규칙 탭에는 "세부 평가 항목과 배점은 확정되는 대로 공지"라고 되어 있습니다. 11.18 공지가 소개 탭을 기준으로 안내했으므로 이 배점으로 준비하되, 확정 공지를 계속 확인합니다.</p>
+</section>
+
+<section id="data" role="tabpanel" aria-labelledby="t-data">
+<h2>쓸 수 있는 것과 약속하면 안 되는 것</h2>
+<p class="lead">서울 열린데이터광장 데이터 1종 이상 필수, 2종 이상 결합 권장. 모든 데이터의 출처를, 미리 수집한 데이터는 수집 기간도 밝힙니다.</p>
+<div class="rows">
+<div class="dt"><h4>생활인구(250m)<small>시간대·성·연령대별 인구</small></h4><span><span class="tag ok">활용 가능</span></span><p>밤에 20~30대가 몰리는 곳처럼 사람의 특성까지 볼 수 있음. Open API는 최근 2개월 자료만 제공</p></div>
+<div class="dt"><h4>상권 추정매출<small>상권별 점포 추정 매출</small></h4><span><span class="tag ok">활용 가능</span></span><p>공고가 야간 매출 비중이 큰 골목 고르기에 쓰라고 안내. 2021년 이후 자료만 제공</p></div>
+<div class="dt"><h4>문화행사 정보<small>위경도, 행사시간, 이용대상</small></h4><span><span class="tag ok">활용 가능</span></span><p>행사 위치와 시작·종료 시각을 바로 계산에 쓸 수 있음</p></div>
+<div class="dt"><h4>실시간 도시데이터<small>주요 121장소</small></h4><span><span class="tag no">범위 주의</span></span><p>121곳 밖의 골목에는 쓸 수 없으므로 골목 단위로 실시간을 약속하면 안 됨</p></div>
+<div class="dt"><h4>지하철·버스 승하차<small>교통카드 기준, 월 단위</small></h4><span><span class="tag no">월 단위</span></span><p>실시간이 아니므로 시범 지역을 고르는 근거로 사용</p></div>
+<div class="dt"><h4>가로휴지통 · 소음<small>자치구별 현황, 측정값</small></h4><span><span class="tag no">형식 확인</span></span><p>골목 단위로 쓸 만큼 촘촘한지 실제 파일을 보고 확인 필요</p></div>
+</div>
+<h3>공고의 결합 예시 3개는 기준선입니다</h3>
+<div class="g3">
+<div class="box"><h4>행사 뒤 골목 지도</h4><p class="crit">문화행사 + 추정매출 + 실시간 도시데이터, 효과는 생활인구 변화로 측정</p></div>
+<div class="box"><h4>막차 뒤 귀가 안내</h4><p class="crit">막차 + 심야버스 + 따릉이, 시범 지역은 승하차 인원으로 선정</p></div>
+<div class="box"><h4>청년 야간 코스</h4><p class="crit">생활인구(20~30대) + 야경명소 + 문화행사, 영문판으로 확장</p></div>
+</div>
+<p class="callout"><b>시사점</b> · 아이디어를 그대로 따르면 창의성 점수를 받기 어렵습니다. 반면 효과는 생활인구 변화로 측정하고 시범 지역은 데이터로 고르는 실증 방식은 그대로 배울 만합니다.</p>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">
+출처: <a href="https://aifactory.space/ko/competitions/9320">대회 소개</a> · <a href="https://aifactory.space/ko/competitions/9320/rules">규칙</a> · <a href="https://aifactory.space/ko/competitions/9320/data">데이터</a> · <a href="https://aifactory.space/ko/competitions/9320/posts">공지</a> · <a href="https://mediahub.seoul.go.kr/archives/2019158">서울시 야간경제 활성화 계획</a><br>"우리의 해석"과 "추측"으로 표시한 부분은 공고 원문이 아닌 팀 내부 분석입니다.
+</div></footer>
+
+<script>
+{
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const ids=tabs.map(t=>t.getAttribute('aria-controls'));
+const show=(id,focus)=>{
+  if(!ids.includes(id))id=ids[0];
+  for(const t of tabs){const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on',on);if(on&&focus)t.focus()}
+};
+const go=(id,focus)=>{try{history.replaceState(null,'','#'+id)}catch(e){}show(id,focus)};
+for(const t of tabs)t.addEventListener('click',()=>go(t.getAttribute('aria-controls')));
+document.querySelector('[role=tablist]').addEventListener('keydown',e=>{
+  const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');let j=-1;
+  if(e.key==='ArrowRight')j=(i+1)%tabs.length;
+  if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;
+  if(j>=0){e.preventDefault();go(ids[j],true)}
+});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
