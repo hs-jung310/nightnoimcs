@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="도파민서울24 서비스 아이디어 6개의 검증 결과와 29일 회의 제안안">
+  <title>서비스 아이디어 최종본 | 도파민서울24</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f6f7;
+      --white: #fff;
+      --ink: #142a37;
+      --muted: #4b6370;
+      --line: #d4e0e4;
+      --teal: #006657;
+      --mint: #b8f0d9;
+      --navy: #102d40;
+      --amber: #8a5a00;
+      --amber-bg: #fff4dc;
+      --red: #9b2c2c;
+      --red-bg: #fbe9e9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.28; letter-spacing: -.045em; }
+    h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+    h2 { font-size: clamp(1.55rem, 4vw, 2.2rem); }
+    h3 { font-size: 1.15rem; margin-top: 1.6rem; }
+    a { color: var(--teal); text-underline-offset: .23em; }
+    :focus-visible { outline: 3px solid #118d81; outline-offset: 4px; }
+    .wrap { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
+    .hero { padding: 2rem 0 3rem; color: #fff; background: radial-gradient(ellipse at 100% 100%, #176459, transparent 57%), var(--navy); }
+    .meta { display: flex; flex-wrap: wrap; gap: .45rem 1rem; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #ffffff48; font-size: .9rem; }
+    .hero h1 { margin-top: 2.2rem; }
+    .hero .lead { color: #d8e8eb; max-width: 46rem; margin-top: 1rem; font-size: 1.1rem; }
+    .hero strong { color: var(--mint); }
+    .nav { position: sticky; top: 0; z-index: 2; background: var(--white); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; padding-block: .55rem; }
+    .nav a { color: var(--ink); font-weight: 700; font-size: .9rem; text-decoration: none; }
+    .nav a:hover { color: var(--teal); }
+    main { padding: 2.5rem 0 3rem; }
+    section { scroll-margin-top: 5rem; margin-bottom: 3.5rem; }
+    .intro { color: var(--muted); margin: .6rem 0 1.2rem; max-width: 52rem; }
+    .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); font-size: .95rem; }
+    th, td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #e8eff1; font-size: .875rem; white-space: nowrap; }
+    .score td, .score th { text-align: center; white-space: nowrap; }
+    .score td:nth-child(2), .score th:nth-child(2) { text-align: left; white-space: normal; }
+    .score .total { font-weight: 800; }
+    .plan th { width: 9.5rem; background: #f6f9fa; font-size: .9rem; }
+    .badge { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 750; white-space: nowrap; }
+    .b-keep { background: #e2f3ee; color: var(--teal); }
+    .b-ext { background: var(--amber-bg); color: var(--amber); }
+    .b-drop { background: var(--red-bg); color: var(--red); }
+    .card { margin-top: 1.4rem; padding: 1.5rem; background: var(--white); border: 1px solid var(--line); border-radius: .75rem; }
+    .card-head { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; justify-content: space-between; }
+    .card-head .num { color: var(--teal); font-weight: 800; margin-right: .35rem; }
+    .oneline { margin: .6rem 0 1rem; color: var(--muted); }
+    .pts { font-size: .9rem; color: var(--muted); }
+    .pts b { color: var(--ink); }
+    ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+    li { margin: .2rem 0; }
+    .callout { margin-top: 1rem; padding: 1rem 1.1rem; border-left: 4px solid var(--teal); background: #e9f5f1; border-radius: 0 .5rem .5rem 0; }
+    .warn { border-left-color: var(--amber); background: var(--amber-bg); }
+    .combo { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1rem; }
+    .combo div { padding: 1rem; background: var(--white); border: 1px solid var(--line); border-radius: .6rem; }
+    .combo b { display: block; color: var(--teal); }
+    .tag { color: var(--muted); font-size: .85rem; }
+    details { margin-top: 1rem; }
+    summary { cursor: pointer; font-weight: 750; color: var(--teal); }
+    footer { padding: 2rem 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+    @media (max-width: 720px) {
+      .combo { grid-template-columns: 1fr; }
+      .card { padding: 1.1rem; }
+      .plan th { width: 6.5rem; }
+      th, td { padding: .5rem .55rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="meta"><span>도파민서울24 · 2026 서울 야간경제 활성화 해커톤</span><span>2026.11.27 · 29일 회의 제출용</span></div>
+      <h1>서비스 아이디어 6개,<br>검증을 거친 최종본</h1>
+      <p class="lead">아이디어 6개를 리뷰어 3명(창의성·완성도 / 사업성 / 타당성·근거)이 같은 기준으로 각각 2회 검증했습니다. <strong>제안안은 2번 나이트 패스(앞단)와 1번 성과판(뒷단)을 묶은 하나의 서비스</strong>입니다.</p>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="목차">
+    <div class="wrap">
+      <a href="#score">점수</a><a href="#combo">제안안</a><a href="#i1">1 성과판</a><a href="#i2">2 나이트 패스</a><a href="#i3">3 밤마당</a><a href="#i4">4 한 테이블</a><a href="#i5">5 방명록</a><a href="#i6">6 완주증</a><a href="#todo">회의 전 과제</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="score">
+      <h2>한눈에 보는 점수</h2>
+      <p class="intro">대회 배점(타당성 20, 창의성 25, 완성도 25, 사업성 30)으로 매긴 점수입니다. 1~3번은 2회차 점수, 4~6번은 1회차 점수입니다. 4~6번은 1회차에서 단독안으로는 탈락해, 2회차에는 2번에 흡수한 확장판을 검증했습니다.</p>
+      <div class="scroll">
+        <table class="score">
+          <thead><tr><th>#</th><th>아이디어</th><th>타당성</th><th>창의성</th><th>완성도</th><th>사업성</th><th>합계</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>나루 성과판</td><td>17</td><td>17</td><td>21</td><td>19</td><td class="total">74</td><td><span class="badge b-keep">채택 · 뒷단</span></td></tr>
+            <tr><td>2</td><td>나루·달빛 나이트 패스</td><td>15</td><td>17</td><td>17</td><td>21</td><td class="total">70</td><td><span class="badge b-keep">채택 · 앞단</span></td></tr>
+            <tr><td>3</td><td>나루 밤마당</td><td>11</td><td>17</td><td>17</td><td>16</td><td class="total">61</td><td><span class="badge b-ext">2단계 확장</span></td></tr>
+            <tr><td>4</td><td>달빛 한 테이블</td><td>11</td><td>13</td><td>13</td><td>15</td><td class="total">52</td><td><span class="badge b-drop">탈락</span></td></tr>
+            <tr><td>5</td><td>밤의 방명록</td><td>9</td><td>18</td><td>15</td><td>13</td><td class="total">55</td><td><span class="badge b-drop">탈락</span></td></tr>
+            <tr><td>6</td><td>달빛 완주증</td><td>14</td><td>14</td><td>13</td><td>13</td><td class="total">54</td><td><span class="badge b-ext">2번에 흡수</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tag" style="margin-top:.5rem">2번은 달빛야장 확장 전 69점(15·16·18·20)이었고, 4·5·6번의 요소를 넣은 확장판이 70점을 받았습니다.</p>
+    </section>
+
+    <section id="combo">
+      <h2>29일 회의 제안안</h2>
+      <p class="intro">2번(앞단)과 1번(뒷단)을 하나의 서비스로 내고, 3번의 수익 구조를 사업성 장의 2단계 확장 1쪽으로 둡니다. 선택 주제는 01 골목 연결입니다.</p>
+      <div class="combo">
+        <div><b>앞단 · 2번 나이트 패스</b>시민이 물빛나루·달빛야장에서 QR로 인증하면 반경 내 오늘 밤 혜택이 열리고, 시즌 수집판을 채우면 번호 완주증을 받습니다.</div>
+        <div><b>뒷단 · 1번 성과판</b>공개 데이터와 2번의 방문·결제·거점 간 이동 기록으로 거점별 야간 성과를 매달 같은 단위로 계산합니다.</div>
+        <div><b>확장 · 3번 밤마당</b>상시 개방 공간의 밤을 브랜드 팝업·셀러가 채웁니다. 서울시 예산 밖의 매출원입니다.</div>
+      </div>
+      <div class="callout">
+        <b>세 리뷰어의 공통 결론</b>
+        <ul>
+          <li>창의성: "인증 → 결제 → 성과판"으로 이어지는 순환에서 나온다.</li>
+          <li>사업성: 3번 수익 구조와 기업 후원 슬롯(신한카드 서울팅 후원 선례)을 붙여야 "서울시 예산 없이도 굴러가는가"에 답할 수 있다.</li>
+          <li>타당성: 1번의 근거와 정책 연결이 가장 직접적이다.</li>
+        </ul>
+        <b>본선 시연의 핵심 장면 [제안]</b>
+        <ul>
+          <li>2호 거점에서 QR을 찍으면 1번 성과판의 수치가 바뀐다.</li>
+          <li>옆에 2호 S-DoT 실시간 값과 19곳 실데이터 소급 리포트를 띄운다.</li>
+        </ul>
+      </div>
+      <p class="tag" style="margin-top:.8rem">표기: [근거] 조사 파일에 있는 사실 · [출처 있음] 기사·외부 자료 · [가설] 검증 전 가정 · [제안] 팀 설계 · [확인(계산)] 원자료로 직접 계산</p>
+    </section>
+
+    <!-- 1 -->
+    <section id="i1">
+      <article class="card">
+        <div class="card-head"><h2><span class="num">1</span>나루 성과판</h2><span class="badge b-keep">74점 · 채택 · 뒷단</span></div>
+        <p class="oneline">공개 데이터로 물빛나루 19곳(→40곳)의 야간 성과를 같은 단위로 매달 계산하는 자치구·서울시용 성과관리 도구입니다. 현장 데이터로 보정하고, AI가 이상치 원인 후보를 정리합니다.</p>
+        <div class="scroll"><table class="plan"><tbody>
+          <tr><th>1 · 팀 정보</th><td>팀명 미정 / 역할 미정 / 선택 주제: 미정 (2번과 묶으면 01 골목 연결)</td></tr>
+          <tr><th>2 · 아이디어 개요</th><td>서울시 수변활성화팀과 거점 담당 자치구 부서가 매달 거점별 야간(18~24시) 인구, 머문 시간, 주변 상권 야간 매출을 주변 지역과 비교한 리포트를 받는다. 공개 데이터로 전 거점을 같은 단위로 계산하고, 현장 데이터(2번의 인증·결제, 자치구 센서)로 보정한다.</td></tr>
+          <tr><th>3 · 문제·필요성</th><td>시의회가 "완료된 것에 대한 정확한 자료가 존재하지 않"는다고 지적했다(2025.11.10 행정사무감사) [근거]. 업무분장에 방문자수·매출액 집계 업무가 있는데도, 실적이 공개·검증 가능한 형태로 나온 거점은 2~3곳이고 집계 방식 공개는 0곳이다 [근거]. 왜 쌓이지 않는지는 정보공개청구로 확인할 과제다 [가설].</td></tr>
+          <tr><th>3 · 정책 연계</th><td>종합계획의 "생활인구, 체류시간, 카드소비, 상권 매출 … 주민 불편과 안전 지표까지" 효과 점검을 거점 단위로 수행한다 [근거]. 시의회 "시범사업을 추진하여 효과를 검증한 후 단계적으로 확대"와 수변활성화팀 "서울물빛나루 야간경제 활성화 업무 총괄"에 직접 답한다 [근거].</td></tr>
+          <tr><th>4 · 대상·장소·시간</th><td>이용자: 수변활성화팀, 19개 거점 담당 자치구 부서(부서명 기준 10종) / 장소: 19곳과 신규 후보지 / 측정 시간대: 18~24시 / 초기: 19곳 소급 리포트(생활인구 2023.01~, 체류인구 2025.01~, 체류인구 상용 이용조건은 확인 필요)</td></tr>
+          <tr><th>4 · 이용 시나리오</th><td>① 매월 리포트 알림 → ② 거점별 야간 인구·체류·주변 매출을 주변 격자와 비교 → ③ 급증·급감 달의 원인 후보 확인·확정 → ④ 업무보고·시의회 자료로 내보내기</td></tr>
+          <tr><th>4 · 핵심 기능</th><td>1) 격자 합산·대조 비교 자동 계산: 행정동별로 나뉜 격자 행을 합산하고 주변 8개 격자와 비교 / 2) 현장 보정: 실측이 있는 거점(1호 서대문구 센서 등)의 실측값과 격자값 비율로 보정 계수를 만든다 [제안] / 3) 이상치 원인 후보: 날짜 대조(문화행사·강우·개장일)는 규칙으로, AI는 설명 문장과 보고서 초안 정리에만 쓴다</td></tr>
+          <tr><th>4 · 차별화 가설</th><td>카드사 축제 분석은 건별 구매(300만~700만 원)이고 일회성이다 [근거]. 이 도구는 상시·전 거점을 같은 단위로 본다. 검증할 점: 250m 격자의 과소 집계(1호 격자 야간 55명 vs 센서 축제 10일 170,060명)를 보정 계수로 얼마나 줄일 수 있는지, 담당자가 실제로 쓸지</td></tr>
+        </tbody></table></div>
+        <h3>사업성 메모 [가설]</h3>
+        <ul>
+          <li>첫 고객은 수변활성화팀이다. 가격 기준선은 데이터 용역 5천만~1억 원 [근거]. 첫 계약 금액은 미정.</li>
+          <li>판매 확장 후보: 달빛야장 25곳(2028년까지), 펀스테이션 18곳, 야간 체육시설 269곳. 개수는 확인, 측정 수요는 미확인. 달빛야장은 민생노동국 상권활성화과 소관이고 이미 손목닥터 인증·달빛상품권이 있어 가장 약한 확장 후보다.</li>
+          <li><b>위험:</b> 성과를 작게 보여 주는 도구는 재구매되지 않는다. 그래서 보정 기능이 상품의 핵심이다.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 2 -->
+    <section id="i2">
+      <article class="card">
+        <div class="card-head"><h2><span class="num">2</span>나루·달빛 나이트 패스</h2><span class="badge b-keep">70점 · 채택 · 앞단</span></div>
+        <p class="oneline">물빛나루와 달빛야장을 하나의 밤 패스로 묶습니다. QR로 인증하면 반경 내 오늘 밤 혜택이 열리고, 시즌 수집판을 채우면 번호 완주증을 받습니다. 방문·결제·거점 간 이동 기록은 1번 성과판으로 넘어갑니다.</p>
+        <div class="scroll"><table class="plan"><tbody>
+          <tr><th>1 · 팀 정보</th><td>팀명 미정 / 역할 미정 / 선택 주제: 01 골목 연결 [제안]</td></tr>
+          <tr><th>2 · 아이디어 개요</th><td>18시 이후 물빛나루나 달빛야장을 찾은 시민이 거점 QR로 방문을 인증하면 반경 500m 안 참여 점포의 오늘 밤 혜택과 귀갓길을 본다. 시즌 수집판(예: 물빛나루 1 + 달빛야장 2)을 채우면 번호 완주증을 받고, "거점 방문 → 동네 결제 → 거점 간 이동" 기록이 1번 성과판의 거점 성과가 된다.</td></tr>
+          <tr><th>3 · 문제·필요성</th><td>손목닥터9988에 2026.1부터 "수변활력거점 18곳 중 1곳 방문 인증" 미션이 있지만 인증 뒤 동네 소비로 잇는 장치가 없다 [출처 있음 / 공백은 가설]. 손목닥터 밤 산책 명소 14곳에 물빛나루는 0곳이고, 물빛나루와 달빛야장은 소관도 공간도 다르다 [근거]. 개장 뒤 주변 상권 매출 변화의 공개된 측정 자료는 1호뿐이다(개장 전후 비교, 인과 아님) [출처 있음].</td></tr>
+          <tr><th>3 · 정책 연계</th><td>"방문객의 체류시간을 늘려 주변 상권까지 활력을 확산", "효과가 확인된 사업은 확대하고, 문제가 나타난 사업은 신속히 보완한다" [근거]. 물순환안전국 "지역상권 및 문화·여가 프로그램 연계로 활력 거점화"와 KPI "소상공인 야간매출 비중 50%" [근거]. 달빛야장 소관인 민생노동국은 나이트 메이어 TF 소속이다 [근거].</td></tr>
+          <tr><th>4 · 대상·장소·시간</th><td>이용자: 퇴근 뒤 밤 산책·미식 시민 / 공급: 반경 내 참여 점포 / 시간: 18~24시 / 초기: 2호 관악 수변테라스와 신원시장·신림 상권(S-DoT 센서 97m, 방문 추세 교차 확인 가능). 거점 간 연결은 10호 묵동천과 상봉 먹자골목(같은 중랑구, 직선 약 2.3km) 후보 [확인(계산), 상봉은 역 좌표 근사]</td></tr>
+          <tr><th>4 · 이용 시나리오</th><td>① 이번 시즌 수집판 확인 → ② 거점 QR 인증 → ③ 반경 내 혜택 점포에서 결제 → ④ AI가 추천한 오늘 밤 남은 동선으로 다음 거점 방문, 막차 안내 → ⑤ 수집판 완성 시 번호 완주증, 기록이 1번 성과판에 반영</td></tr>
+          <tr><th>4 · 핵심 기능</th><td>1) 방문 인증과 반경 점포 혜택: 점포 위치는 상가업소 반경조회, 영업시간·혜택은 상인이 직접 입력(API에 영업시간 없음) / 2) 시즌 수집판과 번호 완주증, AI 오늘 밤 수집 동선 추천(운영시간·거리·강우·막차로 규칙 후보를 만들고 AI가 설명) / 3) 거점 간 이동 지표(같은 이용자가 7일 안에 서로 다른 종류의 거점 2곳 인증)와 방문→결제 기록을 1번과 후원 기업 리포트로 전달</td></tr>
+          <tr><th>4 · 차별화 가설</th><td>손목닥터는 GPS 방문 → 포인트에서 끝난다. 이 서비스는 두 국의 밤 거점을 한 패스로 묶고 "방문 → 결제 → 이동 → 완주"를 하나로 기록한다. 검증할 점: 참여 점포 수, 참여자만 측정되는 선택 편향, 완주율(유사 사례 8~18%는 추론), 서울시가 손목닥터에 같은 기능을 직접 붙일 위험</td></tr>
+        </tbody></table></div>
+        <h3>사업성 메모 [가설]</h3>
+        <ul>
+          <li><b>재원 · 서울시 야간 행사의 기업 후원 슬롯:</b> 신한카드가 서울팅 2.0 야장편 운영비를 전액 후원했다 [근거]. 후원사는 행사마다 바뀌었다(우리카드 → 한화손해보험 → 신한카드). 네이버페이는 레스토랑위크 124개 업장에 50% 적립을 냈다 [근거]. 기업에는 "후원 뒤 방문·결제 리포트"를 준다.</li>
+          <li><b>첫 계약 주체:</b> 민생노동국 하나로 좁힌다(지불 의향 미확인, 상품권 담당 과도 확인 필요). 물순환안전국은 확장 고객.</li>
+          <li><b>PoC:</b> 신한카드(후원 선례, 축제분석 판매), 네이버페이, 다날·토스(서울창업허브 오픈이노베이션 참여사) [근거].</li>
+          <li><b>반증:</b> KT 잘나가게는 서울시 MOU에도 이용 저조로 2024.6 종료 [근거]. 상인 유료 구독은 넣지 않는다.</li>
+          <li><b>시연:</b> 실데이터는 OA-23011, 상가업소 위치, 상권 추정매출 시간대, S-DoT 3022, 막차·따릉이. 모의 데이터는 혜택 사용·결제·완주 기록.</li>
+        </ul>
+        <details>
+          <summary>보류하거나 뺀 것, 바로잡은 것</summary>
+          <ul>
+            <li><b>보류:</b> 달빛상품권 결제·영수증 인증. 서울페이+ 연동과 영수증으로 상품권 결제를 구분할 수 있는지가 확인되지 않아 "2단계, 연동 확인 시"로만 둔다.</li>
+            <li><b>제외:</b> "이 자리의 한 줄" 현장 기록. 창의성 기여가 작고 글 관리·개인정보 부담만 늘린다.</li>
+            <li><b>정정:</b> 2호와 사당오락 달빛야장은 인접하지 않는다(직선 약 4.8km, 다른 행정동).</li>
+          </ul>
+        </details>
+      </article>
+    </section>
+
+    <!-- 3 -->
+    <section id="i3">
+      <article class="card">
+        <div class="card-head"><h2><span class="num">3</span>나루 밤마당</h2><span class="badge b-ext">61점 · 2단계 확장</span></div>
+        <p class="oneline">운영시간이 따로 없는 물빛나루 공간의 밤을 이동식 셀러·브랜드 팝업이 채우도록, 수요·날씨 신호와 모집 창구를 자치구에 제공하는 키트입니다.</p>
+        <div class="scroll"><table class="plan"><tbody>
+          <tr><th>1 · 팀 정보</th><td>팀명 미정 / 역할 미정 / 선택 주제: 미정 (단독이면 02, 1·2번에 붙이면 01의 확장)</td></tr>
+          <tr><th>2 · 아이디어 개요</th><td>자치구가 "이번 금·토 19~22시 밤마당"을 열지 고를 때 예상 인구·날씨·체감온도 신호를 함께 보고 이동식 셀러와 브랜드 팝업을 모집한다. 끝나면 결과가 1번 성과판 양식으로 정리된다.</td></tr>
+          <tr><th>3 · 문제·필요성</th><td>19곳 중 운영시간 미기재 5곳(2·4·5·6·15호)과 연중무휴 3곳(3·8·12호)은 시설보다 공간 중심이다 [근거]. 상시 밤 프로그램이 있는지는 확인 필요. 상시 매출원이 있는 곳은 8/19곳이고, 1호도 "사업성이 낮아" 민간 위탁에 실패했다 [근거]. 이동식 시설과 입점영업자 모집은 허용되는 것으로 보인다(하천법 원문 재확인 전) [출처 있음].</td></tr>
+          <tr><th>3 · 정책 연계</th><td>종합계획의 "주민 불편과 안전 지표"를 관리하면서 밤 이용을 늘린다 [근거]. 해외 성공 구조 "공공이 점용 규칙을 깔고, 민간이 영업하고, 매출 일부를 환원"을 적용한다 [근거].</td></tr>
+          <tr><th>4 · 대상·장소·시간</th><td>이용자: 자치구 담당자, 셀러·브랜드 / 장소: 야간 인구가 있는 2·4·8·12·15호부터 / 시간: 금·토 19~22시. 통제수위 값이 있는 수위계와 같은 하천은 6호(불광천 증산교) 1곳뿐이라 나머지는 강우·체감온도로 판단 [근거]</td></tr>
+          <tr><th>4 · 이용 시나리오</th><td>① 담당자가 날짜 후보 입력 → ② 예상 인구·강우·체감온도 신호 확인 → ③ 셀러·브랜드 모집 공고 → ④ 당일 강우 감시와 철수 안내 → ⑤ 인구·매출·민원 결과 보고</td></tr>
+          <tr><th>4 · 핵심 기능</th><td>1) 밤마당 신호: 강우(OA-1168), S-DoT 소음·흑구온도, 생활인구 최근 패턴, 6호만 수위(OA-1167) / 2) 모집 공고와 응모 관리(정산·점용료 계산은 제외) / 3) 결과 보고서(1번 양식, AI 요약)</td></tr>
+          <tr><th>4 · 차별화 가설</th><td>행사 대행은 한 번짜리이고 위험 판단이 없다. 서울시 푸드트럭 POOL은 셀러 명단이지 장소·날짜 판단 도구가 아니다 [출처 있음 / 차이는 가설]. 검증할 점: 자치구·셀러 인터뷰, 점용 허가 기간, 매출연동 점용료를 운영비로 쓸 수 있는지, 겨울 셀러 수요</td></tr>
+        </tbody></table></div>
+        <h3>사업성 메모 [가설]</h3>
+        <ul>
+          <li>매출원: 브랜드 팝업 장소·운영 대행비, 1번 데이터를 활용한 팝업 입지·후원 리포트. 근거: 스위트스팟 2025 매출 281억 원, 업계 팝업 건수 2026 상반기 +44.9% [출처 있음].</li>
+          <li>위험: POOL로 들어온 셀러에게는 수수료를 받기 어려울 수 있고, 실제 판매 대상은 약 5곳이다.</li>
+          <li>본선 처리: 기능 구현 없이 사업성 슬라이드 1장으로 둔다.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 4 -->
+    <section id="i4">
+      <article class="card">
+        <div class="card-head"><h2><span class="num">4</span>달빛 한 테이블</h2><span class="badge b-drop">52점 · 탈락</span></div>
+        <p class="oneline">혼자 사는 시민이 퇴근 뒤 달빛야장에서 "오늘 밤 4인 한 테이블"에 합류하는 저녁 번개입니다. 공개된 장소, 정해진 테이블, 그룹 단위로만 운영합니다.</p>
+        <div class="scroll"><table class="plan"><tbody>
+          <tr><th>1 · 팀 정보</th><td>팀명 미정 / 역할 미정 / 선택 주제: 미정 (01 또는 02)</td></tr>
+          <tr><th>2 · 아이디어 개요</th><td>1인가구 시민이 17~19시에 "오늘 20시, 달빛야장, 4인 한 테이블"에 신청하면 본인인증을 마친 3명과 정해진 점포의 예약 테이블에서 만난다. 결제는 각자 달빛상품권으로 하고, 끝나면 막차·귀갓길을 안내한다.</td></tr>
+          <tr><th>3 · 문제·필요성</th><td>서울 1인가구는 39.3%이고 그중 62.1%가 외로움을 호소한다. 고립·은둔 청년은 최대 12.9만 명으로 추산된다 [출처 있음]. 공공 만남 사업은 수요가 크지만(설렘 in 서울 최대 36대 1) 100명 행사형이고 2023년 시 예산이 삭감됐다 [근거]. 퇴근 뒤 바로 합류할 작은 단위 장치는 없다 [가설].</td></tr>
+          <tr><th>3 · 정책 연계</th><td>8/20 종합계획 "시민에게는 건강·문화·여가를 누리는 풍요로운 저녁을" [근거]. '외로움 없는 서울' 종합대책(2024.10)과 연결. 종합계획 본문에는 "외로움·1인가구" 단어가 없어 복지 정책 쪽 연결이 필요하다 [근거].</td></tr>
+          <tr><th>4 · 대상·장소·시간</th><td>이용자: 서울 거주 1인가구(초기 25~45세) / 운영: 예약 테이블을 제공하는 참여 점포 / 장소: 달빛야장 6곳(달빛상품권 사용처) / 시간: 신청 17~19시, 모임 19~21시. 야장 운영 요일·시간은 확인 필요</td></tr>
+          <tr><th>4 · 이용 시나리오</th><td>① 퇴근길 "오늘 밤 한 테이블" 알림 → ② 장소·시간·연령대 선택 후 신청 → ③ 4인이 모이면 확정, 테이블 자동 예약 → ④ 모임 후 달빛상품권으로 각자 결제 → ⑤ 귀갓길 안내, 재참여 선택</td></tr>
+          <tr><th>4 · 핵심 기능</th><td>1) 4인 그룹 매칭: 1:1 매칭과 연락처 공개 없음, 당일 익명 채팅 / 2) 점포 테이블 예약과 달빛상품권 결제 연결 / 3) 재참여율·고립 자가척도·상권 결제 금액 리포트</td></tr>
+          <tr><th>4 · 차별화 가설</th><td>당근모임·문토는 관심사 중심이고 장소·시간이 자유롭다. 이 서비스는 "오늘 밤, 공적 장소, 4인 고정"이다. 검증할 점: 고립된 사람이 실제로 신청하는지, 노쇼, 사고 책임, 본인인증이 서울팅 서류 검증보다 약한 점</td></tr>
+        </tbody></table></div>
+        <div class="callout warn">
+          <b>탈락 이유</b>
+          <ul>
+            <li>해외 Timeleft가 낯선 사람 5~6명을 저녁 식사로 매칭하는 같은 모델로 이미 운영 중이다(해외 누적 8만 명 이상). 서울 열린데이터도 거의 쓰지 않는다 (A).</li>
+            <li>고립 청년의 40.3%가 "인간관계를 맺는 것이 어려움"을 고립 계기로 꼽는다. 즉흥 번개는 이미 사교적인 사람에게 유리해, 돈 내는 부서의 목표(고립 완화)와 어긋날 수 있다 (B·C).</li>
+            <li>서울시 소셜다이닝 예산과 신한카드 후원은 모두 서울시 주최 행사에 들어간 돈이라 운영사에 낼 근거가 아니다 (B).</li>
+          </ul>
+          <b>남긴 것:</b> 신한카드 서울팅 후원 선례 → 2번의 기업 후원 슬롯 근거
+        </div>
+      </article>
+    </section>
+
+    <!-- 5 -->
+    <section id="i5">
+      <article class="card">
+        <div class="card-head"><h2><span class="num">5</span>밤의 방명록</h2><span class="badge b-drop">55점 · 탈락</span></div>
+        <p class="oneline">야간 명소 현장에서만 남기고 현장에 다시 와야만 볼 수 있는 "디지털 자물쇠"입니다. 원하면 인근 상점에서 기록이 새겨진 실물을 사고, 수익 일부를 명소 관리에 환원합니다. 메타버스는 쓰지 않습니다.</p>
+        <div class="scroll"><table class="plan"><tbody>
+          <tr><th>1 · 팀 정보</th><td>팀명 미정 / 역할 미정 / 선택 주제: 03 외국인 관광 [제안]</td></tr>
+          <tr><th>2 · 아이디어 개요</th><td>19~23시 N서울타워 팔각정 같은 야간 명소에서 방문객이 현장 QR·NFC를 태그하면 그 지점에 메시지·사진을 "디지털 자물쇠"로 건다. 기록은 그 장소 반경 안에서만 열리고, 원하면 인근 상점에서 기록 QR이 새겨진 키링·엽서를 산다.</td></tr>
+          <tr><th>3 · 문제·필요성</th><td>남산 자물쇠는 개수·매출 공식 집계가 없고, 관리 주체가 분기 1~2회 세척하고 안내 후 철거한다(2023) [출처 있음]. N서울타워는 외국인 일평균 57,370명, 외국인 비중 55.7%다(SKT 로밍 기반 추정) [출처 있음]. 명소 방문이 주변 상권 매출로 이어지는지는 측정되지 않는다 [미확인].</td></tr>
+          <tr><th>3 · 정책 연계</th><td>8/20 종합계획 "남산은 … 숲과 야경을 함께 즐기는 도심 힐링명소로 육성", "서울 나이트 맵을 통해 야간명소와 프로그램, 이동 정보를 한눈에 제공" [근거]. 종합계획 원문에는 디지털·기록·기념품 언급이 없다.</td></tr>
+          <tr><th>4 · 대상·장소·시간</th><td>이용자: 외국인·내국인 야간 방문객 / 운영: 명소 관리 주체, 인근 상점 / 장소: 초기 N서울타워(야경명소 OA-22579 1번), 이후 야경명소 51곳 / 시간: 19~23시</td></tr>
+          <tr><th>4 · 이용 시나리오</th><td>① 현장 안내판 QR 태그 → ② 메시지·사진을 남기고 위치에 고정 → ③ 같은 자리의 다른 사람 기록 둘러보기 → ④ 원하면 인근 상점에서 실물 키링·엽서 구매 → ⑤ 1년 뒤 같은 날 "다시 오세요" 알림</td></tr>
+          <tr><th>4 · 핵심 기능</th><td>1) 위치 잠금 기록(3D·가상공간 없이 웹 지도와 카메라) / 2) 실물 연동: 기록 QR이 담긴 키링·엽서 출력·판매, 수익 일부 명소 관리에 환원 / 3) 다국어 기록 번역(AI)과 명소별 방문 리포트</td></tr>
+          <tr><th>4 · 차별화 가설</th><td>메타버스 서울(2024.10.16 종료)은 가상 공간을 따로 만들었고, 이 서비스는 현실 장소 위에 기록을 얹는다. 네이버페이 전국체전 NFT 티켓은 행사형이고 기록을 상품으로 팔지 않는다 [출처 있음]. 검증할 점: 디지털 기록에 돈을 낼지, 실물 판매처 확보, NFT 규제를 피하는 설계(되팔기·거래 없음)</td></tr>
+        </tbody></table></div>
+        <div class="callout warn">
+          <b>탈락 이유</b>
+          <ul>
+            <li>디지털 기록에 돈을 낼지에 대한 근거가 없고, 기념품 소비는 생활소품 쪽으로 옮겨 가고 있다 (B).</li>
+            <li>실물 키링을 팔면 자물쇠 관리 문제가 줄지 않고 오히려 늘 수 있다. 수익을 공공 관리 주체에 돌리는 법적·회계 구조도 확인되지 않았다 (B·C).</li>
+            <li>정책 원문에 연결 문장이 없고, 물빛나루 조사 자산과 끊긴다 (A·C).</li>
+          </ul>
+          <b>참고:</b> 창의성은 6개 중 가장 높다(18점). 공공 야간 명소에 "현장에서만 남기고 현장에서만 여는 기록"의 선례가 없다 (A).
+        </div>
+      </article>
+    </section>
+
+    <!-- 6 -->
+    <section id="i6">
+      <article class="card">
+        <div class="card-head"><h2><span class="num">6</span>달빛 완주증</h2><span class="badge b-ext">54점 · 2번에 흡수</span></div>
+        <p class="oneline">달빛야장(6곳 → 2028년 25곳)을 "달빛상품권으로 결제하면 도장 1개"로 모으는 결제 기반 수집 챌린지입니다. 번호가 매겨진 완주증을 주고, 도장 기록이 곧 상권별 야간 결제 성과가 됩니다.</p>
+        <div class="scroll"><table class="plan"><tbody>
+          <tr><th>1 · 팀 정보</th><td>팀명 미정 / 역할 미정 / 선택 주제: 01 골목 연결 [제안]</td></tr>
+          <tr><th>2 · 아이디어 개요</th><td>시민이 17~24시에 달빛야장 상권에서 달빛상품권으로 결제하면 그 상권 도장이 찍힌다. 6곳을 모으면 번호가 매겨진 "달빛 완주증"을 받고, 상권이 늘면 수집판도 커진다.</td></tr>
+          <tr><th>3 · 문제·필요성</th><td>달빛상품권(100억 원, 10% 할인, 17~24시, 6개 행정동)은 판매·사용 실적이 공개되지 않았다 [근거]. 손목닥터 밤 산책 챌린지는 달빛야장 6곳을 포함한 14곳의 GPS 방문만 인증하고 결제와 잇지 않는다 [근거]. 수집형 챌린지는 번호 완주 증명이 있는 사례가 많다(서울둘레길 완주증 약 7.5만 명, 영남알프스 완등 약 2.9만 명) [출처 있음].</td></tr>
+          <tr><th>3 · 정책 연계</th><td>8/20 종합계획 "지역의 먹거리와 골목상권을 야간 콘텐츠로 만드는 '서울 달빛야장'은 올해 6곳에서 시작해 2028년 25곳으로 확대", 성과지표 "카드소비, 상권 매출" [근거]. 소관 민생노동국은 나이트 메이어 TF 소속이다.</td></tr>
+          <tr><th>4 · 대상·장소·시간</th><td>이용자: 달빛상품권 구매자, 야간 미식 시민 / 운영: 달빛야장 상인회 / 장소: 달빛야장 6곳(→25곳) / 시간: 17~24시(상품권 결제 가능 시간)</td></tr>
+          <tr><th>4 · 이용 시나리오</th><td>① 수집판에서 이번 달 달빛야장 확인 → ② 상권 방문, 달빛상품권 결제 → ③ 결제 확인으로 도장 적립 → ④ 6곳 완주 시 번호 완주증 → ⑤ 새 상권이 추가되면 다음 시즌 시작</td></tr>
+          <tr><th>4 · 핵심 기능</th><td>1) 결제 기반 도장(서울페이+ 연동 확인 필요, MVP는 모의) / 2) 번호 완주증과 시즌제 / 3) 챌린지 참여자의 상권 간 이동 리포트</td></tr>
+          <tr><th>4 · 차별화 가설</th><td>손목닥터는 GPS 방문 → 포인트다. 이 서비스는 결제 → 도장 → 완주 증명이다. 검증할 점: 서울페이+ 결제 데이터 연동, 영수증으로 상품권 결제 구분 가능 여부, 완주율(유사 사례 8~18%), 상품권 부정유통, 참여자 선택 편향</td></tr>
+        </tbody></table></div>
+        <div class="callout warn">
+          <b>흡수 이유</b>
+          <ul>
+            <li>근본 원인(상품권 결제와 새 상권 방문을 묶는 장치 부재)은 가장 정확하게 잡았지만, 그 원인을 풀 데이터(상품권 결제)를 서울시와 서울페이+가 쥐고 있다 (B).</li>
+            <li>"방문 → 결제 → 성과" 구조가 2번과 같다 (A·B·C).</li>
+            <li>물빛나루 19곳 주변은 달빛상품권 사용처가 아니다 [추론, 행정동 대조] (C).</li>
+          </ul>
+          <b>2번으로 옮긴 것:</b> 시즌 수집판과 번호 완주증(QR 인증), 거점 간 이동 지표. 결제 기반 인증은 2단계로 보류.
+        </div>
+      </article>
+    </section>
+
+    <section id="todo">
+      <h2>29일 회의 전에 채워야 할 빈칸</h2>
+      <p class="intro">리뷰어 B는 1번이 없으면 사업성 상품화 점수가 오르지 않는다고 했습니다.</p>
+      <div class="scroll"><table><tbody>
+        <tr><th>1</th><td><b>민간 지불의향 근거 1건 이상</b>: 신원시장 상인회, 2호 인근 점포, 결제사·카드사 후원 담당자, 팝업 운영사 중 인터뷰나 견적 문의</td></tr>
+        <tr><th>2</th><td><b>수변감성도시과 문의 (02-2133-4385)</b>: 거점별 방문객·매출 집계를 실제로 하는지, 누가 어떤 방식으로 하는지</td></tr>
+        <tr><th>3</th><td><b>첫 계약 금액 가정</b>: 1번 거점당 연 구독료, 2번 참여 점포 목표 수, 후원 슬롯 금액</td></tr>
+        <tr><th>4</th><td><b>연동 가능 여부</b>: 손목닥터9988 인증 데이터, 서울페이+ 결제 데이터</td></tr>
+        <tr><th>5</th><td><b>달빛야장</b>: 6곳 정확한 위치와 운영 요일·시간, 12월 운영 여부, 상봉 먹자골목의 상권 코드, 달빛상품권 담당 과와 판매 실적</td></tr>
+        <tr><th>6</th><td><b>체류인구(OA-22892) 상용 이용조건</b>: 서울시·KT 별도 조건</td></tr>
+      </tbody></table></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>원본: <code>아이디어_최종.md</code> · 검증 과정: <code>아이디어_검증기록.md</code>, <code>신규아이디어/신규아이디어_검증기록.md</code> · 근거: <code>물빛나루_2차조사.md</code>, <code>신규아이디어/근거_1~3</code>, <code>../1126/물빛나루_딥다이브/</code></p>
+      <p style="margin-top:.5rem">추가 출처: <a href="https://news.seoul.go.kr/env/archives/566999">손목닥터 수변활력거점 미션</a> · <a href="https://mediahub.seoul.go.kr/archives/2019529">손목닥터 밤 산책 챌린지</a> · <a href="https://mediahub.seoul.go.kr/archives/2019784">달빛상품권</a> · <a href="https://news.seoul.go.kr/welfare/archives/582742">서울팅 2.0</a> · <a href="https://news.seoul.go.kr/economy/archives/571032">푸드트럭 POOL</a> · <a href="https://timeleft.com/sea/">Timeleft</a></p>
+    </div>
+  </footer>
+</body>
+</html>
