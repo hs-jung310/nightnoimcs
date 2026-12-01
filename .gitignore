@@ -1,0 +1,6 @@
+.env
+.venv/
+자료조사/1202/raw/lpop/
+collector/data/
+자료조사/1202/raw/localdata_food_jn_jg_sd.csv
+__pycache__/
